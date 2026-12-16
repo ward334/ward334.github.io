@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ward Alhaddad — AI Engineer</title>
+<meta name="claude:search" content="An interactive personal CV website for an AI engineer with an HRIS and ERP background. Visitors browse an animated neural-network hero, an expandable experience timeline, hackathon projects, skills, filterable certifications, recognition and contact details. Deep navy and electric cyan, bilingual English and Arabic with a language switch. A portfolio, resume site or personal landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06142a);--ink:light-dark(#0b1f3a,#e4eefa);--mut:light-dark(#4a5d78,#9fb3cc);--card:light-dark(#f1f6fc,#0c2244);--line:light-dark(#d6e2f0,#1b3560);--navy:#071a33;--deep:#04101f;--blue:#1d5aa6;--cyan:#38c6f0;--acc:light-dark(#0a7fb0,#5fd4f7);--h:"Space Grotesk","IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+[dir=rtl] body{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
+[dir=rtl]{--h:"IBM Plex Sans Arabic",system-ui,sans-serif}
+h1,h2,h3{font-family:var(--h);line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px);margin-bottom:10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(64px,9vw,110px) 0}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 40px;font-size:17px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.band{background:var(--navy);color:#e8f2fc;--mut:#a9bdd6;--card:#0d2649;--line:#1e3d6b;--acc:#5fd4f7}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+nav.on{background:rgba(5,16,33,.88);backdrop-filter:blur(12px);box-shadow:0 1px 0 #ffffff14}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.mono-s{font:30px/1 "Great Vibes",cursive;color:#fff;text-decoration:none;flex:none;direction:ltr}
+.links{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+.links a{color:#c9daf0;text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+.links a:hover,.links a.cur{color:#fff;background:#ffffff14}
+.lang{flex:none;border:1px solid #ffffff40;background:transparent;color:#fff;border-radius:999px;padding:8px 16px;min-height:40px;font-size:14px}
+.lang:hover{background:#ffffff1a}
+@media(max-width:820px){.links{display:none}.lang{margin-inline-start:auto}}
+</style>
+<nav id="nav"><div class="wrap">
+  <a class="mono-s" href="#top" aria-label="Top">W.S</a>
+  <div class="links" id="links"></div>
+  <button class="lang" id="lang" type="button">العربية</button>
+</div></nav>
+
+<style>
+.hero{position:relative;min-height:min(100svh,880px);background:radial-gradient(120% 90% at 80% 30%,#0f3a72 0%,var(--navy) 55%,var(--deep) 100%);color:#fff;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.medal{width:clamp(110px,14vw,150px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 25%,#3a7cc8,#1d5aa6 45%,#123c75);border:4px solid #fff;display:grid;place-items:center;font:clamp(30px,3.9vw,42px)/1 "Great Vibes",cursive;color:#f3f8ff;box-shadow:0 0 0 10px #38c6f01f,0 20px 60px #000a;margin-bottom:26px;direction:ltr}
+.medal span{display:block;line-height:1;transform:translate(-.02em,.13em)}
+.hero h1{font-size:clamp(40px,6.4vw,72px);letter-spacing:-.02em}
+.hero h1 small{font-size:.38em;color:#8fd9f5;font-weight:500;margin-inline-start:10px;letter-spacing:0}
+.head{font-size:clamp(17px,2vw,21px);color:#cfe1f6;margin:16px 0 18px;max-width:40ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff2e;background:#ffffff0d;border-radius:999px;padding:7px 14px;font-size:14px;color:#dce9f8}
+.pill i{width:8px;height:8px;border-radius:50%;background:#3ee39a;box-shadow:0 0 0 4px #3ee39a33;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #3ee39a00}}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid transparent}
+.btn.p{background:var(--cyan);color:#03203a}.btn.p:hover{background:#7fe0fa}
+.btn.g{border-color:#ffffff55;color:#fff}.btn.g:hover{background:#ffffff14}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stat{background:#ffffff0c;border:1px solid #ffffff1f;border-radius:18px;padding:22px;backdrop-filter:blur(6px)}
+.stat b{display:block;font:600 clamp(34px,4.4vw,48px)/1 "Space Grotesk",sans-serif;color:#7fe0fa}
+.stat span{font-size:14px;color:#c3d6ee}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="medal"><span>W.S</span></div>
+      <h1><span data-k="name">Ward Alhaddad</span><small>BSc</small></h1>
+      <p class="head" data-k="headline">AI Engineer · Building Applied AI · HRIS &amp; IFS ERP · Data Analysis &amp; KPI Dashboards</p>
+      <div class="meta">
+        <span class="pill"><i></i><span data-k="open">Open to work · On-site · Hybrid · Remote</span></span>
+        <span class="pill" data-k="loc">Jubail, Eastern Province, Saudi Arabia</span>
+      </div>
+      <div class="cta">
+        <a class="btn p" href="#projects" data-k="ctaP">See my AI projects</a>
+        <a class="btn g" href="#contact" data-k="ctaC">Get in touch</a>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(30px,5vw,70px)}
+.about p.big{font-size:clamp(19px,2.2vw,24px);line-height:1.5;margin:0 0 22px}
+.facts{display:grid;gap:12px;align-content:start}
+.fact{display:flex;gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding:12px 0}
+.fact dt{flex:0 0 8.5em;color:var(--mut);font-size:14px}.fact dd{margin:0;font-weight:500}
+@media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about"><div class="wrap about">
+  <div>
+    <h2 data-k="aboutT">From HR systems to applied AI</h2>
+    <p class="big" data-k="aboutP1">I'm a Computer Science graduate who builds practical AI — agents, computer vision and IoT — on top of a solid grounding in enterprise systems, requirements and data.</p>
+    <p class="lead" data-k="aboutP2">At International Maritime Industries I worked inside the HRIS team on IFS ERP, turning business needs into specifications, following changes through UAT to go-live and building KPI dashboards. Since 2023 I've led hackathon teams that shipped working prototypes in compliance, water infrastructure and quality control.</p>
+  </div>
+  <dl class="facts" id="facts"></dl>
+</div></section>
+
+<style>
+.tl{position:relative;display:grid;gap:18px;padding-inline-start:34px}
+.tl::before{content:"";position:absolute;inset-block:8px;inset-inline-start:9px;width:2px;background:linear-gradient(var(--cyan),var(--blue) 70%,transparent)}
+.job{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;transition:border-color .2s}
+.job::before{content:"";position:absolute;inset-inline-start:-31px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan)}
+.job.open{border-color:var(--acc)}
+.job>button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:22px 24px;border-radius:18px}
+.job>button:focus-visible{outline:3px solid var(--cyan)}
+.job h3{font-size:clamp(19px,2.2vw,23px)}
+.org{color:var(--acc);font-weight:600}
+.when{color:var(--mut);font-size:14px;text-align:end}
+.chev{grid-row:1/3;grid-column:2;align-self:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .3s}
+.job.open .chev{transform:rotate(180deg)}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.job.open .body{grid-template-rows:1fr}
+.body>div{overflow:hidden;padding:0 24px}
+.job.open .body>div{padding-bottom:22px}
+.body ul{margin:0 0 16px;padding-inline-start:20px;display:grid;gap:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:13px;padding:4px 11px;border-radius:999px;background:light-dark(#e1eefb,#123463);color:var(--ink)}
+.band .tag{background:#163d70;color:#e1efff}
+.sub{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mut);font-size:14px;margin-top:2px}
+</style>
+<section id="experience" style="padding-top:0"><div class="wrap">
+  <h2 data-k="expT">Experience</h2>
+  <p class="lead" data-k="expL">Tap a role to open the details.</p>
+  <div class="tl" id="jobs"></div>
+</div></section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit}
+.tabs button[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:#03203a;font-weight:600}
+.proj{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,50px);align-items:center}
+.pvis{aspect-ratio:4/3;border-radius:22px;background:radial-gradient(circle at 70% 30%,#16508f,#0a2448 70%);border:1px solid var(--line);position:relative;overflow:hidden}
+.pvis svg{position:absolute;inset:0;width:100%;height:100%}
+.badge{display:inline-block;background:#38c6f022;color:#8fe3fb;border:1px solid #38c6f055;border-radius:999px;padding:5px 12px;font-size:13px;margin-bottom:14px}
+.proj h3{font-size:clamp(28px,3.6vw,40px);margin-bottom:6px}
+.proj .role{color:var(--acc);font-weight:600;margin-bottom:14px}
+.proj ul{padding-inline-start:20px;margin:0 0 18px;display:grid;gap:6px}
+.res{display:flex;gap:10px;align-items:center;background:#ffffff0f;border-radius:12px;padding:12px 16px;margin-bottom:16px}
+.res b{color:#7fe0fa;font-family:"Space Grotesk",sans-serif;font-size:22px;flex:none}
+@media(max-width:820px){.proj{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="projects" class="band"><div class="wrap">
+  <h2 data-k="projT">AI projects &amp; hackathons</h2>
+  <p class="lead" data-k="projL">Three working prototypes, each built and led under hackathon deadlines.</p>
+  <div class="tabs" id="ptabs" role="group"></div>
+  <div class="proj" id="proj" aria-live="polite"></div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.grp h3{font-size:18px;margin-bottom:14px;display:flex;justify-content:space-between;gap:10px}
+.grp h3 span{color:var(--acc);font-size:14px;font-family:Inter,sans-serif}
+.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:16px}
+.lv{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.lv b{display:block;font-size:18px}.lv small{color:var(--mut)}
+.bar{height:8px;border-radius:9px;background:var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:9px;transition:width 1.2s ease}
+[dir=rtl] .bar i{background:linear-gradient(-90deg,var(--blue),var(--cyan))}
+</style>
+<section id="skills"><div class="wrap">
+  <h2 data-k="skT">Skills</h2>
+  <p class="lead" data-k="skL">What I bring to an AI, data or enterprise-systems team.</p>
+  <div class="sk" id="sk"></div>
+  <div class="langs" id="langs"></div>
+</div></section>
+
+<style>
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.cert{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;transition:transform .2s,border-color .2s}
+.cert:hover{transform:translateY(-3px);border-color:var(--acc)}
+.cert b{font-family:var(--h);font-size:17px;line-height:1.3}
+.cert span{color:var(--mut);font-size:14px}
+.cert em{font-style:normal;font-size:13px;color:var(--acc);margin-top:auto;padding-top:6px}
+.cert[hidden]{display:none}
+</style>
+<section id="certs" style="padding-top:0"><div class="wrap">
+  <h2 data-k="ceT">Licenses &amp; certifications</h2>
+  <p class="lead" data-k="ceL">Filter by area.</p>
+  <div class="tabs" id="ctabs" role="group"></div>
+  <div class="cg" id="cg"></div>
+</div></section>
+
+<style>
+.rec{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,50px)}
+.hon{display:grid;gap:14px}
+.h1{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.h1 svg{flex:none;width:34px;height:34px;color:#7fe0fa}
+.h1 b{display:block;font-size:17px}.h1 span{color:var(--mut);font-size:15px}
+.refs{background:linear-gradient(160deg,#123e78,#0a2448);border:1px solid var(--line);border-radius:20px;padding:26px}
+.refs h3{font-size:22px;margin-bottom:16px}
+.ref{border-top:1px solid #ffffff22;padding:14px 0}
+.ref b{display:block}.ref span{color:var(--mut);font-size:14px}
+.refs p{color:var(--mut);font-size:14px;margin:12px 0 0}
+@media(max-width:820px){.rec{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="recognition" class="band"><div class="wrap">
+  <h2 data-k="reT">Recognition &amp; references</h2>
+  <p class="lead" data-k="reL">Results and people who can speak to my work.</p>
+  <div class="rec">
+    <div class="hon" id="hon"></div>
+    <div class="refs">
+      <h3 data-k="rfT">References</h3>
+      <div id="refs"></div>
+      <p data-k="rfN">Contact details shared on request.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:radial-gradient(110% 120% at 20% 0%,#164a8a,var(--navy) 55%,var(--deep));color:#fff;text-align:center}
+.contact h2{font-size:clamp(34px,5vw,56px)}
+.contact .lead{margin:0 auto 34px;color:#bcd0ea}
+.cc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;max-width:900px;margin:0 auto;text-align:start}
+.ci{background:#ffffff10;border:1px solid #ffffff26;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.ci small{color:#a9bdd6}.ci a,.ci strong{color:#fff;font-weight:600;overflow-wrap:anywhere;text-decoration:none;direction:ltr;unicode-bidi:isolate}
+.ci a:hover{color:#7fe0fa}
+.cp{align-self:flex-start;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #ffffff40;background:transparent;color:#fff;font-size:14px}
+.cp:hover{background:#ffffff1a}
+footer{padding:40px 0 0;color:#8ea6c4;font-size:14px}
+footer .mono-s{display:block;font-size:44px;margin-bottom:6px}
+.made{margin:0 auto 8px;color:#dcebfb;font-size:16px;display:inline-flex;align-items:center;gap:8px;border:1px solid #38c6f055;background:#38c6f014;border-radius:999px;padding:8px 18px}
+footer span[data-k]{display:block}
+</style>
+<section id="contact" class="contact"><div class="wrap">
+  <h2 data-k="coT">Let's build something intelligent</h2>
+  <p class="lead" data-k="coL">Open to AI engineering, data and HRIS roles across Saudi Arabia — on-site, hybrid or remote.</p>
+  <div class="cc" id="cc"></div>
+  <footer><span class="mono-s">W.S</span><p class="made" data-k="made">I built this website myself using AI tools.</p><span data-k="foot">Ward Saeed Alhaddad · Jubail, Saudi Arabia</span></footer>
+</div></section>
+
+<script>
+{
+const D = {
+nav:[["about",{en:"About",ar:"نبذة"}],["experience",{en:"Experience",ar:"الخبرات"}],["projects",{en:"Projects",ar:"المشاريع"}],["skills",{en:"Skills",ar:"المهارات"}],["certs",{en:"Certifications",ar:"الشهادات"}],["recognition",{en:"Recognition",ar:"الإنجازات"}],["contact",{en:"Contact",ar:"تواصل"}]],
+T:{ar:{name:"ورد الحداد",headline:"مهندسة ذكاء اصطناعي · أبني حلولًا تطبيقية بالذكاء الاصطناعي · أنظمة الموارد البشرية و IFS ERP · تحليل البيانات ولوحات مؤشرات الأداء",open:"متاحة للعمل · حضوري · هجين · عن بُعد",loc:"الجبيل، المنطقة الشرقية، السعودية",ctaP:"مشاريعي في الذكاء الاصطناعي",ctaC:"تواصل معي",aboutT:"من أنظمة الموارد البشرية إلى الذكاء الاصطناعي التطبيقي",aboutP1:"خريجة علوم حاسب أبني حلول ذكاء اصطناعي عملية — وكلاء ذكية ورؤية حاسوبية وإنترنت الأشياء — على أساس متين في الأنظمة المؤسسية والمتطلبات والبيانات.",aboutP2:"في الشركة العالمية للصناعات البحرية عملت ضمن فريق أنظمة معلومات الموارد البشرية على IFS ERP: أحوّل احتياجات العمل إلى مواصفات، وأتابع التغييرات حتى اختبار القبول والإطلاق، وأبني لوحات مؤشرات الأداء. ومنذ 2023 قدت فرقًا في الهاكاثونات قدّمت نماذج أولية تعمل فعليًا في الامتثال والبنية التحتية للمياه وضبط الجودة.",expT:"الخبرات",expL:"اضغط على أي دور لعرض التفاصيل.",projT:"مشاريع الذكاء الاصطناعي والهاكاثونات",projL:"ثلاثة نماذج أولية تعمل فعليًا، بنيتها وقدتها تحت ضغط وقت الهاكاثون.",skT:"المهارات",skL:"ما أضيفه لفريق ذكاء اصطناعي أو بيانات أو أنظمة مؤسسية.",ceT:"الرخص والشهادات",ceL:"تصفية حسب المجال.",reT:"الإنجازات والمراجع",reL:"نتائج، وأشخاص يمكنهم الحديث عن عملي.",rfT:"المراجع",rfN:"تُشارك بيانات التواصل عند الطلب.",coT:"لنبنِ شيئًا ذكيًا معًا",coL:"متاحة لوظائف هندسة الذكاء الاصطناعي والبيانات وأنظمة الموارد البشرية في السعودية — حضوريًا أو هجينًا أو عن بُعد.",foot:"ورد سعيد الحداد · الجبيل، السعودية",made:"صمّمت وبنيت هذا الموقع بنفسي باستخدام أدوات الذكاء الاصطناعي."}},
+stats:[[3,"",{en:"AI prototypes led",ar:"نماذج ذكاء اصطناعي قدتها"}],[15,"+",{en:"IFS ERP change requests tracked",ar:"طلب تغيير في IFS ERP تابعته"}],[10,"",{en:"Licenses & certifications",ar:"رخص وشهادات"}],[30,"+",{en:"RAQEEB prototype users",ar:"مستخدمًا لنموذج رقيب"}]],
+facts:[[{en:"Education",ar:"التعليم"},{en:"BSc Computer Science, Jubail Industrial College (2019–2025)",ar:"بكالوريوس علوم الحاسب، كلية الجبيل الصناعية (2019–2025)"}],[{en:"Focus",ar:"التركيز"},{en:"AI agents · Computer vision · IoT · Data",ar:"الوكلاء الذكية · الرؤية الحاسوبية · إنترنت الأشياء · البيانات"}],[{en:"Systems",ar:"الأنظمة"},{en:"IFS Cloud / IFS ERP · HRIS",ar:"IFS Cloud / IFS ERP · أنظمة الموارد البشرية"}],[{en:"Membership",ar:"العضوية"},{en:"Saudi Council of Engineers",ar:"الهيئة السعودية للمهندسين"}],[{en:"Languages",ar:"اللغات"},{en:"Arabic · English",ar:"العربية · الإنجليزية"}]],
+jobs:[
+{t:{en:"Information Systems Analyst – HRIS",ar:"محللة نظم معلومات – الموارد البشرية"},o:{en:"International Maritime Industries (IMI)",ar:"الشركة العالمية للصناعات البحرية (IMI)"},w:{en:"Feb 2026 – Aug 2026 · 7 mos",ar:"فبراير 2026 – أغسطس 2026 · 7 أشهر"},p:{en:"Ras Al Khair · On-site · Full-time",ar:"رأس الخير · حضوري · دوام كامل"},
+b:[{en:"Translated business and user needs into functional and technical specifications, and prepared 10+ functional specifications for sign-off.",ar:"حوّلت احتياجات العمل والمستخدمين إلى مواصفات وظيفية وتقنية، وأعددت أكثر من 10 مواصفات وظيفية للاعتماد."},{en:"Tracked 15+ IFS ERP change requests through review, approval, testing, UAT and Production Go-Live.",ar:"تابعت أكثر من 15 طلب تغيير في IFS ERP خلال المراجعة والاعتماد والاختبار واختبار القبول حتى الإطلاق."},{en:"Investigated IFS Cloud issues and coordinated functional and technical fixes with application teams.",ar:"حللت مشكلات IFS Cloud ونسّقت الحلول الوظيفية والتقنية مع فرق التطبيقات."},{en:"Ran API testing and request/response validation in Postman for integration and troubleshooting.",ar:"نفّذت اختبارات API والتحقق من الطلبات والاستجابات عبر Postman لدعم التكامل وحل المشكلات."},{en:"Built HRIS KPI dashboards that turned Excel data into decision-support reporting, including the T&D Dashboard.",ar:"بنيت لوحات مؤشرات أداء لأنظمة الموارد البشرية تحوّل بيانات Excel إلى تقارير تدعم القرار، منها لوحة التدريب والتطوير."},{en:"Supported Training & Development, HRSS, User Access, Certificate Request and Survey requirements, and reorganized Hayyak classifications.",ar:"دعمت متطلبات التدريب والتطوير وخدمات الموظفين الذاتية وصلاحيات المستخدمين وطلب الشهادات والاستبيانات، وأعدت تنظيم تصنيفات «حيّاك»."},{en:"Acted as a central coordination point between HR, IT, vendors and Saudi Aramco counterparts.",ar:"كنت نقطة تنسيق محورية بين الموارد البشرية وتقنية المعلومات والموردين ونظرائنا في أرامكو السعودية."}],
+g:["IFS ERP","IFS Cloud","HRIS","Postman","UAT","KPI Dashboards","Power BI","Functional Specs"]},
+{t:{en:"IT Support & Applications Analyst",ar:"محللة دعم فني وتطبيقات"},o:{en:"Royal Commission for Jubail and Yanbu",ar:"الهيئة الملكية للجبيل وينبع"},w:{en:"Jan 2025 – May 2025",ar:"يناير 2025 – مايو 2025"},p:{en:"Jubail · On-site · Co-op training",ar:"الجبيل · حضوري · تدريب تعاوني"},
+b:[{en:"Supported IT operations and users, managing support tickets and technical requests through established processes.",ar:"دعمت عمليات تقنية المعلومات والمستخدمين، وأدرت تذاكر الدعم والطلبات التقنية وفق الإجراءات المعتمدة."},{en:"Handled user account, access and application requests in a government environment, and kept user guides accurate.",ar:"عالجت طلبات حسابات المستخدمين والصلاحيات والتطبيقات في بيئة حكومية، وحدّثت أدلة المستخدم."},{en:"Gave digital consultation on the Royal Commission Hospital website design.",ar:"قدّمت استشارة رقمية في تصميم موقع مستشفى الهيئة الملكية."},{en:"Coordinated technical and administrative work across teams in a multidisciplinary environment.",ar:"نسّقت الأعمال التقنية والإدارية بين الفرق في بيئة متعددة التخصصات."}],
+g:["IT Support","Ticketing","User Access","HTML","Documentation"]},
+{t:{en:"Event Organizer",ar:"منظِّمة فعاليات"},o:{en:"Computer Science Club · Jubail Industrial College",ar:"نادي علوم الحاسب · كلية الجبيل الصناعية"},w:{en:"Sep 2019 – May 2025",ar:"سبتمبر 2019 – مايو 2025"},p:{en:"Jubail · Part-time",ar:"الجبيل · دوام جزئي"},
+b:[{en:"Planned and organized computer science and student events with the club team.",ar:"خططت ونظّمت فعاليات علوم الحاسب والفعاليات الطلابية مع فريق النادي."},{en:"Handled participant engagement, logistics and on-site coordination.",ar:"توليت تفاعل المشاركين والخدمات اللوجستية والتنسيق في الموقع."}],
+g:["Communication","Teamwork","Time management"]}],
+proj:[
+{k:"RAQEEB",n:{en:"RAQEEB",ar:"رقيب"},badge:{en:"AgentX Hackathon · Sep 2026 – present",ar:"هاكاثون AgentX · سبتمبر 2026 – الآن"},role:{en:"Team lead · AI & Data Analyst",ar:"قائدة الفريق · محللة ذكاء اصطناعي وبيانات"},d:{en:"An AI agent that monitors regulatory changes in Saudi Arabia and analyzes their impact on a company's products, policies and processes.",ar:"وكيل ذكاء اصطناعي يرصد التغيرات التنظيمية في السعودية ويحلل أثرها على منتجات الشركة وسياساتها وعملياتها."},
+b:[{en:"Tracks updates from NCA, SASO, environmental and safety authorities and sector regulators.",ar:"يرصد تحديثات الهيئة الوطنية للأمن السيبراني وهيئة المواصفات والجهات البيئية والسلامة والجهات القطاعية."},{en:"Reads the company's private internal policies next to public rules — a gap we found by interviewing a GRC professional.",ar:"يحلل السياسات الداخلية الخاصة بالشركة إلى جانب الأنظمة العامة — فجوة اكتشفناها بمقابلة مختص حوكمة ومخاطر وامتثال."},{en:"Produces impact analysis, risk scoring and a prioritized action plan, via API or as an isolated upload platform.",ar:"يقدّم تحليل الأثر وتقييم المخاطر وخطة عمل مرتبة بالأولوية، عبر API أو كمنصة مستقلة معزولة."}],
+r:["30+",{en:"prototype users · Eastern Province finalist at AgentX",ar:"مستخدمًا للنموذج · متأهل لنهائي المنطقة الشرقية في AgentX"}],g:["AI Agents","FastAPI","GRC","Risk scoring"],v:"agent"},
+{k:"SPS",n:{en:"Smart Piping System",ar:"نظام الأنابيب الذكي"},badge:{en:"Absher Tuwaiq Hackathon · Dec 2025",ar:"هاكاثون أبشر طويق · ديسمبر 2025"},role:{en:"Team lead",ar:"قائدة الفريق"},d:{en:"An IoT and AI system that watches water-pipeline conditions and flags potential leaks from sensor data.",ar:"نظام يجمع إنترنت الأشياء والذكاء الاصطناعي لمراقبة حالة أنابيب المياه واكتشاف التسربات المحتملة من بيانات الحساسات."},
+b:[{en:"Designed a sensor workflow that reads water levels to catch abnormal pipeline changes.",ar:"صممت مسار عمل للحساسات يقرأ مستويات المياه لرصد التغيرات غير الطبيعية في الأنابيب."},{en:"Built anomaly-detection logic that links each leak signature to its sensor location.",ar:"بنيت منطق كشف الشذوذ الذي يربط كل مؤشر تسرب بموقع الحساس."},{en:"Automated alerts for early intervention before major infrastructure damage.",ar:"أتمتت التنبيهات للتدخل المبكر قبل حدوث أضرار كبيرة في البنية التحتية."}],
+r:["IoT",{en:"sensors + Python anomaly detection + automated alerts",ar:"حساسات + كشف الشذوذ بـ Python + تنبيهات آلية"}],g:["IoT","Python","Anomaly Detection","Sensors"],v:"pipe"},
+{k:"AQCS",n:{en:"Automated Smart Quality Control",ar:"ضبط الجودة الذكي المؤتمت"},badge:{en:"Industrialthon · Nov 2024",ar:"إندستريالثون · نوفمبر 2024"},role:{en:"Team member · Computer vision",ar:"عضوة الفريق · الرؤية الحاسوبية"},d:{en:"A computer-vision solution that inspects shipments and detects visible defects in logistics operations.",ar:"حل رؤية حاسوبية يفحص الشحنات ويكتشف العيوب الظاهرة في العمليات اللوجستية."},
+b:[{en:"Designed a camera-based workflow that spots external damage on shipments.",ar:"صممت مسار فحص بالكاميرا يكتشف الأضرار الخارجية في الشحنات."},{en:"Applied AI to inspection data to find quality patterns and anomalies.",ar:"طبّقت الذكاء الاصطناعي على بيانات الفحص لاكتشاف أنماط الجودة والشذوذ."},{en:"Designed a dashboard of inspection results, quality statistics and KPIs.",ar:"صممت لوحة لنتائج الفحص وإحصاءات الجودة ومؤشرات الأداء."}],
+r:["3rd",{en:"place, Industrial Development Pioneers Hackathon · Top 10 in Saudi Arabia",ar:"المركز الثالث في هاكاثون رواد التنمية الصناعية · ضمن أفضل 10 في السعودية"}],g:["Computer Vision","Image Analysis","Dashboards"],v:"cv"}],
+skills:[
+[{en:"AI & data",ar:"الذكاء الاصطناعي والبيانات"},["Artificial Intelligence","AI Agents","Machine Learning","Computer Vision","Anomaly Detection","Python","FastAPI","Data Analysis","Prompt Engineering"]],
+[{en:"Enterprise systems",ar:"الأنظمة المؤسسية"},["IFS ERP","IFS Cloud","HRIS","Functional Specifications","Requirements Gathering","Business Requirements Analysis","UAT & System Testing","API Testing (Postman)"]],
+[{en:"Reporting",ar:"التقارير"},["KPI Dashboards","KPI Reporting","Power BI","Excel","Dashboard Development"]],
+[{en:"IoT & web",ar:"إنترنت الأشياء والويب"},["IoT","Sensors","Automated Alerts","HTML","CSS","GitHub","UI/UX Design"]],
+[{en:"GRC & security",ar:"الحوكمة والأمن"},["GRC","Risk Assessment","Cybersecurity","Policies & Procedures"]],
+[{en:"Ways of working",ar:"أسلوب العمل"},["Team Leadership","Communication","Analytical Thinking","Business Support","Stakeholder Coordination"]]],
+langs:[[{en:"Arabic",ar:"العربية"},{en:"Native or bilingual",ar:"اللغة الأم"},100],[{en:"English",ar:"الإنجليزية"},{en:"Full professional proficiency",ar:"إتقان مهني كامل"},85]],
+ccat:[["all",{en:"All",ar:"الكل"}],["ai",{en:"AI",ar:"ذكاء اصطناعي"}],["sec",{en:"Cybersecurity",ar:"الأمن السيبراني"}],["data",{en:"Data",ar:"البيانات"}],["pro",{en:"Professional",ar:"مهني"}]],
+certs:[["Saudi Council of Engineers Membership",{en:"Saudi Council of Engineers",ar:"الهيئة السعودية للمهندسين"},{en:"Aug 2026 – Aug 2027",ar:"أغسطس 2026 – أغسطس 2027"},"pro"],["Artificial Intelligence in Legal Technologies and Regulations",{en:"National IT Academy (NITA)",ar:"الأكاديمية الوطنية لتقنية المعلومات"},{en:"Dec 2025",ar:"ديسمبر 2025"},"ai"],["Principles of Artificial Intelligence",{en:"SDAIA",ar:"سدايا"},{en:"Oct 2025",ar:"أكتوبر 2025"},"ai"],["ISC2 Candidate",{en:"ISC2",ar:"ISC2"},{en:"Oct 2025",ar:"أكتوبر 2025"},"sec"],["Working in a Digital World: Professional Skills",{en:"IBM",ar:"IBM"},{en:"Sep 2025",ar:"سبتمبر 2025"},"pro"],["Cybersecurity Fundamentals",{en:"IBM",ar:"IBM"},{en:"Aug 2025",ar:"أغسطس 2025"},"sec"],["Introduction to Cybersecurity",{en:"Cisco",ar:"سيسكو"},{en:"Aug 2025",ar:"أغسطس 2025"},"sec"],["Cybersecurity Awareness",{en:"Doroob",ar:"دروب"},{en:"Aug 2025",ar:"أغسطس 2025"},"sec"],["Introduction to Data Science Using Python",{en:"Royal Commission for Jubail and Yanbu",ar:"الهيئة الملكية للجبيل وينبع"},{en:"Jun 2024",ar:"يونيو 2024"},"data"],["Information Security",{en:"Doroob",ar:"دروب"},{en:"Apr 2020",ar:"أبريل 2020"},"sec"]],
+hon:[["trophy",{en:"3rd place · Top 10 in Saudi Arabia",ar:"المركز الثالث · ضمن أفضل 10 في السعودية"},{en:"AQCS at the Industrial Development Pioneers Hackathon and Industrialthon, 2024",ar:"مشروع AQCS في هاكاثون رواد التنمية الصناعية وإندستريالثون، 2024"}],["flag",{en:"Eastern Province finalist · AgentX",ar:"متأهلة لنهائي المنطقة الشرقية · AgentX"}, {en:"Led team RAQEEB in the AI-agents hackathon by Aramco and MCIT, 2026",ar:"قدت فريق رقيب في هاكاثون الوكلاء الذكية برعاية أرامكو ووزارة الاتصالات، 2026"}],["star",{en:"Praised by IMI's Senior VP",ar:"إشادة من نائب الرئيس الأول في IMI"},{en:"Yasser Al-Shehri commended the KPI dashboards I built with AI tools",ar:"أشاد الأستاذ ياسر الشهري بلوحات مؤشرات الأداء التي بنيتها بأدوات الذكاء الاصطناعي"}],["medal",{en:"Honored by IMI's VP",ar:"تكريم من نائب الرئيس في IMI"},{en:"Recognized by VP Al-Aqeel at International Maritime Industries",ar:"كرّمني الأستاذ العقيل في الشركة العالمية للصناعات البحرية"}],["flag",{en:"Team lead · Absher Tuwaiq Global Hackathon",ar:"قائدة فريق · هاكاثون أبشر طويق العالمي"},{en:"Smart Piping System for IoT leak detection, 2025",ar:"نظام الأنابيب الذكي لكشف التسربات بإنترنت الأشياء، 2025"}]],
+refs:[[{en:"Pankaj Sharma",ar:"بانكاج شارما"},{en:"IFS Technical Consultant · International Maritime Industries",ar:"استشاري تقني IFS · الشركة العالمية للصناعات البحرية"}],[{en:"IT Project Manager",ar:"مدير مشروع تقنية المعلومات"},{en:"Royal Commission Hospital, Jubail · written recommendation",ar:"مستشفى الهيئة الملكية بالجبيل · توصية مكتوبة"}]],
+cc:[[{en:"Email",ar:"البريد الإلكتروني"},"roza.113300@gmail.com","mailto:roza.113300@gmail.com"],[{en:"Mobile",ar:"الجوال"},"0506984883","tel:+966506984883"],[{en:"LinkedIn",ar:"لينكدإن"},"linkedin.com/in/ward-saeed","https://www.linkedin.com/in/ward-saeed"],[{en:"GitHub",ar:"جيت هب"},"github.com/ward334","https://github.com/ward334"]]
+};
+const EN={};document.querySelectorAll('[data-k]').forEach(e=>EN[e.dataset.k]=e.innerHTML);
+const ic={trophy:'<path d="M8 4h16v6a8 8 0 0 1-16 0zM8 7H3v2a5 5 0 0 0 5 5M24 7h5v2a5 5 0 0 1-5 5M16 18v5M10 28h12M12 23h8v5h-8z"/>',flag:'<path d="M7 29V4M7 5h16l-3 5 3 5H7"/>',star:'<path d="m16 3 4 8.5 9 1.2-6.6 6.2 1.7 9L16 23.5 7.9 28l1.7-9L3 12.7l9-1.2z"/>',medal:'<circle cx="16" cy="20" r="8"/><path d="M11 13 6 3h6l4 8 4-8h6l-5 10"/>'};
+const vis={agent:'<g stroke="#5fd4f7" stroke-opacity=".5" fill="none"><path d="M200 150 90 70M200 150 310 70M200 150 80 220M200 150 320 225M200 150 200 40"/></g><g fill="#0d2a52" stroke="#5fd4f7"><rect x="40" y="50" width="100" height="40" rx="10"/><rect x="260" y="50" width="100" height="40" rx="10"/><rect x="30" y="200" width="100" height="40" rx="10"/><rect x="270" y="205" width="100" height="40" rx="10"/><rect x="155" y="20" width="90" height="36" rx="10"/></g><g fill="#cfe7fb" font-size="13" font-family="Inter" text-anchor="middle"><text x="90" y="75">NCA</text><text x="310" y="75">SASO</text><text x="80" y="225">Policies</text><text x="320" y="230">Action plan</text><text x="200" y="43">Risk score</text></g><circle cx="200" cy="150" r="42" fill="#38c6f0"/><text x="200" y="156" fill="#03203a" font-size="16" font-weight="700" text-anchor="middle" font-family="Space Grotesk">AI agent</text>',
+pipe:'<path d="M20 160H150Q170 160 170 140V90Q170 70 190 70H380" stroke="#4d8fd6" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M20 160H150Q170 160 170 140V90Q170 70 190 70H380" stroke="#0a2448" stroke-width="14" fill="none"/>'+[60,120,240,330].map((x,i)=>`<g><circle cx="${x}" cy="${i<2?160:70}" r="9" fill="${i==2?'#ff6b6b':'#3ee39a'}"/><line x1="${x}" y1="${i<2?172:58}" x2="${x}" y2="${i<2?215:20}" stroke="#5fd4f7" stroke-dasharray="3 4"/></g>`).join('')+'<circle cx="240" cy="70" r="20" fill="none" stroke="#ff6b6b" class="ping"/><rect x="200" y="215" width="170" height="54" rx="12" fill="#0d2a52" stroke="#ff6b6b"/><text x="285" y="238" fill="#ffd3d3" font-size="13" text-anchor="middle" font-family="Inter">Leak alert</text><text x="285" y="256" fill="#cfe7fb" font-size="12" text-anchor="middle" font-family="Inter">Sensor 3 · level drop</text>',
+cv:'<rect x="110" y="70" width="180" height="150" rx="8" fill="#c99a5e"/><path d="M110 120h180M200 70v150" stroke="#a7783f" stroke-width="6"/><rect x="95" y="55" width="210" height="180" rx="6" fill="none" stroke="#3ee39a" stroke-width="3"/><rect x="225" y="150" width="56" height="46" fill="none" stroke="#ff6b6b" stroke-width="3"/><text x="200" y="47" fill="#3ee39a" font-size="13" text-anchor="middle" font-family="Inter">Shipment · 96%</text><text x="253" y="214" fill="#ffb3b3" font-size="12" text-anchor="middle" font-family="Inter">Dent</text><line x1="95" y1="60" x2="305" y2="60" stroke="#5fd4f7" stroke-width="2" class="scan"/>'};
+let L='en',P=0,C='all';
+try{L=localStorage.getItem('ws-lang')||'en'}catch(e){}
+const t=o=>o[L]||o.en,$=id=>document.getElementById(id);
+function render(){
+  const ar=L==='ar';document.documentElement.lang=L;document.documentElement.dir=ar?'rtl':'ltr';
+  document.querySelectorAll('[data-k]').forEach(e=>e.innerHTML=ar?(D.T.ar[e.dataset.k]||EN[e.dataset.k]):EN[e.dataset.k]);
+  $('lang').textContent=ar?'English':'العربية';
+  $('links').innerHTML=D.nav.map(([h,l])=>`<a href="#${h}">${t(l)}</a>`).join('');
+  $('stats').innerHTML=D.stats.map(([n,s,l])=>`<div class="stat"><b data-n="${n}" data-s="${s}">${n}${s}</b><span>${t(l)}</span></div>`).join('');
+  $('facts').innerHTML=D.facts.map(([a,b])=>`<div class="fact"><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join('');
+  $('jobs').innerHTML=D.jobs.map((j,i)=>`<article class="job${i===0?' open':''}"><button type="button" aria-expanded="${i===0}"><div><h3>${t(j.t)}</h3><div class="org">${t(j.o)}</div><div class="sub"><span>${t(j.p)}</span></div></div><div class="when">${t(j.w)}</div><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 5 4 4 4-4"/></svg></span></button><div class="body"><div><ul>${j.b.map(x=>`<li>${t(x)}</li>`).join('')}</ul><div class="tags">${j.g.map(x=>`<span class="tag">${x}</span>`).join('')}</div></div></div></article>`).join('');
+  $('ptabs').innerHTML=D.proj.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===P}">${t(p.n)}</button>`).join('');
+  proj();
+  $('sk').innerHTML=D.skills.map(([h,a])=>`<div class="grp"><h3>${t(h)}<span>${a.length}</span></h3><div class="tags">${a.map(x=>`<span class="tag">${x}</span>`).join('')}</div></div>`).join('');
+  $('langs').innerHTML=D.langs.map(([a,b,v])=>`<div class="lv"><b>${t(a)}</b><small>${t(b)}</small><div class="bar"><i data-w="${v}"></i></div></div>`).join('');
+  $('ctabs').innerHTML=D.ccat.map(([k,l])=>`<button type="button" data-c="${k}" aria-pressed="${k===C}">${t(l)} <span>${k==='all'?D.certs.length:D.certs.filter(c=>c[3]===k).length}</span></button>`).join('');
+  $('cg').innerHTML=D.certs.map(([n,o,d,k])=>`<div class="cert" data-c="${k}" ${C!=='all'&&C!==k?'hidden':''}><b>${n}</b><span>${t(o)}</span><em>${t(d)}</em></div>`).join('');
+  $('hon').innerHTML=D.hon.map(([i,a,b])=>`<div class="h1"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${ic[i]}</svg><div><b>${t(a)}</b><span>${t(b)}</span></div></div>`).join('');
+  $('refs').innerHTML=D.refs.map(([a,b])=>`<div class="ref"><b>${t(a)}</b><span>${t(b)}</span></div>`).join('');
+  $('cc').innerHTML=D.cc.map(([l,v,h])=>`<div class="ci"><small>${t(l)}</small><a href="${h}">${v}</a><button type="button" class="cp" data-v="${v}">${ar?'نسخ':'Copy'}</button></div>`).join('');
+  watch();
+}
+function proj(){
+  const p=D.proj[P];
+  $('proj').innerHTML=`<div class="pvis"><svg viewBox="0 0 400 300" role="img" aria-label="${t(p.n)}">${vis[p.v]}</svg></div><div><span class="badge">${t(p.badge)}</span><h3>${t(p.n)}</h3><div class="role">${t(p.role)}</div><p>${t(p.d)}</p><ul>${p.b.map(x=>`<li>${t(x)}</li>`).join('')}</ul><div class="res"><b>${p.r[0]}</b><span>${t(p.r[1])}</span></div><div class="tags">${p.g.map(x=>`<span class="tag">${x}</span>`).join('')}</div></div>`;
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);
+  if(el.dataset.w){el.style.width=el.dataset.w+'%';return}
+  const n=+el.dataset.n,s=el.dataset.s,t0=performance.now();
+  const step=now=>{const k=Math.min(1,(now-t0)/1200);el.textContent=Math.round(n*(1-(1-k)**3))+s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.4});
+function watch(){document.querySelectorAll('[data-n],[data-w]').forEach(e=>io.observe(e))}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='lang'){L=L==='en'?'ar':'en';try{localStorage.setItem('ws-lang',L)}catch(x){}render();return}
+  if(b.closest('.job')){const j=b.closest('.job');const o=j.classList.toggle('open');b.setAttribute('aria-expanded',o);return}
+  if(b.dataset.i){P=+b.dataset.i;document.querySelectorAll('#ptabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));proj();return}
+  if(b.dataset.c){C=b.dataset.c;document.querySelectorAll('#ctabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.cert').forEach(c=>c.hidden=C!=='all'&&c.dataset.c!==C);return}
+  if(b.classList.contains('cp')){const v=b.dataset.v,old=b.textContent;navigator.clipboard.writeText(v).then(()=>{b.textContent=L==='ar'?'تم النسخ':'Copied'},()=>{b.textContent=v}).finally(()=>setTimeout(()=>b.textContent=old,1800))}
+});
+document.addEventListener('keydown',e=>{if(!e.target.closest('#ptabs'))return;if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const d=(e.key==='ArrowRight')!==(L==='ar')?1:-1;P=(P+d+D.proj.length)%D.proj.length;document.querySelectorAll('#ptabs button').forEach((x,i)=>{x.setAttribute('aria-pressed',i===P);if(i===P)x.focus()});proj()});
+const nav=$('nav');addEventListener('scroll',()=>nav.classList.toggle('on',scrollY>40),{passive:true});
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
+render();
+
+/* neural-network hero, after the LinkedIn banner */
+const cv=$('net'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,nodes=[],dust=[],m={x:-999,y:-999},dpr=1;
+function build(){
+  dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const layers=[4,6,7,6,4],x0=W<860?W*.1:W*.42,span=W<860?W*.8:W*.55;
+  nodes=[];layers.forEach((n,li)=>{for(let i=0;i<n;i++)nodes.push({l:li,bx:x0+span*li/(layers.length-1),by:H*.5+(i-(n-1)/2)*Math.min(70,H/(n+2)),p:Math.random()*6})});
+  dust=Array.from({length:Math.round(W/9)},()=>({x:Math.random()*W,y:Math.random()*H,v:.2+Math.random()*.6,r:Math.random()*1.6}));
+}
+function frame(ts){
+  const s=ts/1000;cx.clearRect(0,0,W,H);
+  for(const n of nodes){n.x=n.bx+Math.sin(s*.6+n.p)*6;n.y=n.by+Math.cos(s*.5+n.p)*6}
+  for(const a of nodes)for(const b of nodes){if(b.l!==a.l+1)continue;
+    const g=.5+.5*Math.sin(s*2-a.l*1.2+a.p);cx.strokeStyle=`rgba(95,212,247,${.06+g*.16})`;cx.lineWidth=.8;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
+  for(const n of nodes){const d=Math.hypot(n.x-m.x,n.y-m.y),h=Math.max(0,1-d/160);
+    cx.beginPath();cx.arc(n.x,n.y,5+h*5,0,7);cx.fillStyle='#071a33';cx.fill();cx.lineWidth=2;cx.strokeStyle=`rgba(127,224,250,${.6+h*.4})`;cx.stroke();
+    if(h>0){cx.beginPath();cx.arc(n.x,n.y,18*h+6,0,7);cx.fillStyle=`rgba(56,198,240,${h*.18})`;cx.fill()}}
+  cx.fillStyle='rgba(160,225,255,.55)';for(const d of dust){d.x+=d.v;if(d.x>W)d.x=0;cx.beginPath();cx.arc(d.x,d.y+Math.sin(s+d.x*.01)*8,d.r,0,7);cx.fill()}
+  if(!still)requestAnimationFrame(frame);
+}
+const ro=new ResizeObserver(()=>{build();if(still)frame(0)});ro.observe(cv);
+cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});
+cv.parentElement.addEventListener('pointerleave',()=>{m.x=m.y=-999});
+build();if(!still)requestAnimationFrame(frame);else frame(0);
+}
+</script>
+<style>.ping{animation:ping 1.6s infinite;transform-origin:240px 70px}@keyframes ping{from{transform:scale(.6);opacity:1}to{transform:scale(2);opacity:0}}.scan{animation:scan 2.4s ease-in-out infinite alternate}@keyframes scan{to{transform:translateY(170px)}}</style>
+</body>
+</html>
